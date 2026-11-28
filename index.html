@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -223,10 +223,10 @@
         inset: -10%;
         filter: blur(65px) saturate(1.35);
       }
-      .blob-1 { width: 58vmax; height: 58vmax; top: 8%; left: 5%; }
-      .blob-2 { width: 52vmax; height: 52vmax; top: 22%; right: 0%; }
-      .blob-3 { width: 60vmax; height: 60vmax; bottom: 10%; left: 12%; }
-      .blob-4 { width: 46vmax; height: 46vmax; bottom: 18%; right: 5%; }
+      .blob-1 { width: 80vmax; height: 80vmax; top: -15%; left: -20%; }
+      .blob-2 { width: 70vmax; height: 70vmax; top: 0%; right: -25%; }
+      .blob-3 { width: 75vmax; height: 75vmax; bottom: -10%; left: -10%; }
+      .blob-4 { width: 60vmax; height: 60vmax; bottom: 15%; right: -15%; }
       .blob-cursor { width: 44vmax; height: 44vmax; }
     }
 
@@ -237,13 +237,12 @@
       display: grid;
       place-items: center;
       padding: 96px 16px 32px;
-      opacity: 0;
       pointer-events: none;
-      transition: opacity 0.35s ease;
+      visibility: hidden;
     }
 
     .why-overlay.open {
-      opacity: 1;
+      visibility: visible;
       pointer-events: auto;
     }
 
@@ -356,13 +355,12 @@
       display: grid;
       place-items: center;
       padding: 96px 16px 32px;
-      opacity: 0;
       pointer-events: none;
-      transition: opacity 0.35s ease;
+      visibility: hidden;
     }
 
     .portfolio-overlay.open {
-      opacity: 1;
+      visibility: visible;
       pointer-events: auto;
     }
 
@@ -553,13 +551,12 @@
       display: grid;
       place-items: center;
       padding: 96px 16px 32px;
-      opacity: 0;
       pointer-events: none;
-      transition: opacity 0.35s ease;
+      visibility: hidden;
     }
 
     .store-overlay.open {
-      opacity: 1;
+      visibility: visible;
       pointer-events: auto;
     }
 
@@ -763,6 +760,14 @@
       from { opacity: 0; transform: translateY(14px) scale(0.975); filter: blur(4px); }
       to   { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
     }
+    /* bespoke: expandable service cards */
+    .bs-expand { width: 100%; cursor: pointer; font-family: inherit; }
+    .project-card.bs-expanded { grid-column: 1 / -1; }
+    .bs-more { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; margin-top: -14px; transition: grid-template-rows 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease, margin-top 0.5s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.5s; }
+    .project-card.bs-expanded .bs-more { grid-template-rows: 1fr; opacity: 1; visibility: visible; margin-top: 0; transition-delay: 0s; }
+    .bs-more-inner { min-height: 0; overflow: hidden; }
+    .bs-detail { margin: 0; white-space: pre-wrap; line-height: 1.6; }
+    @media (prefers-reduced-motion: reduce) { .bs-more { transition: none; } }
     .bespoke-overlay {
       position: fixed;
       inset: 0;
@@ -770,13 +775,12 @@
       display: grid;
       place-items: center;
       padding: 96px 16px 32px;
-      opacity: 0;
       pointer-events: none;
-      transition: opacity 0.35s ease;
+      visibility: hidden;
     }
 
     .bespoke-overlay.open {
-      opacity: 1;
+      visibility: visible;
       pointer-events: auto;
     }
 
@@ -1647,7 +1651,19 @@
     .teams-frame.frame-ready {
       opacity: 1;
     }
-  </style>
+  
+@keyframes bxbCardSpringIn { 0% { opacity: 0; transform: translateY(44px) scale(0.92); filter: blur(5px); } 65% { opacity: 1; transform: translateY(-5px) scale(1.012); filter: blur(0); } 100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); } }
+@keyframes bxbCardSpringOut { 0% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); } 100% { opacity: 0; transform: translateY(38px) scale(0.93); filter: blur(5px); } }
+@keyframes bxbFloatIn { 0% { opacity: 0; transform: translateY(32px) scale(0.94); filter: blur(4px); } 65% { opacity: 1; transform: translateY(-4px) scale(1.008); filter: blur(0); } 100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); } }
+@keyframes bxbFloatOut { 0% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); } 100% { opacity: 0; transform: translateY(-20px) scale(0.95); filter: blur(4px); } }
+@keyframes bxbMenuFadeOut { 0% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); } 100% { opacity: 0; transform: translateY(-20px) scale(0.95); filter: blur(4px); } }
+@keyframes bxbMenuFadeIn { 0% { opacity: 0; transform: translateY(-20px) scale(0.95); filter: blur(4px); } 65% { opacity: 1; transform: translateY(4px) scale(1.01); filter: blur(0); } 100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); } }
+.bxb-card-in { animation: bxbCardSpringIn 0.42s cubic-bezier(0.16, 1.15, 0.3, 1) both !important; }
+.bxb-card-out { animation: bxbCardSpringOut 0.24s cubic-bezier(0.22, 1, 0.36, 1) both !important; pointer-events: none !important; }
+.bxb-float-in { animation: bxbFloatIn 0.38s cubic-bezier(0.16, 1.15, 0.3, 1) both !important; }
+.bxb-float-out { animation: bxbFloatOut 0.2s cubic-bezier(0.22, 1, 0.36, 1) both !important; pointer-events: none !important; }
+.bxb-menu-out { animation: bxbMenuFadeOut 0.2s cubic-bezier(0.22, 1, 0.36, 1) both !important; pointer-events: none !important; }
+.bxb-menu-in { animation: bxbMenuFadeIn 0.35s cubic-bezier(0.16, 1.15, 0.3, 1) both !important; }</style>
 </head>
 <body>
   <div class="mesh-bg">
@@ -1667,6 +1683,7 @@
         <a href="#" id="navPortfolio">PORTFOLIO</a>
         <a href="#" id="navStore">STORE</a>
         <a href="#" id="navBespoke">BESPOKE</a>
+        <a href="#" id="navCart">CART</a>
         <a href="#" id="navOffice">OFFICE</a>
         <a href="#" id="navConnect" aria-expanded="false">CONNECT</a>
       </div>
@@ -1825,6 +1842,22 @@
       </div>
     </div>
 
+    <div class="store-overlay" id="cartOverlay" aria-hidden="true">
+      <div class="store-card" id="cartCard">
+        <div class="store-scroll">
+          <div class="store-step-header">
+            <div class="store-title-wrap" id="cartTitleWrap">
+              <span class="why-tag">CART &middot; PICK A CART</span>
+            </div>
+            <div class="store-header-actions">
+              <button class="why-close" id="cartBack" type="button" style="display: none;">&larr; BACK TO CARTS</button>
+              <button class="why-close" id="cartClose" type="button">CLOSE &times;</button>
+            </div>
+          </div>
+          <div class="portfolio-grid" id="cartGrid"></div>
+        </div>
+      </div>
+    </div>
     <div class="portfolio-overlay" id="portfolioOverlay" aria-hidden="true">
       <div class="portfolio-card" id="portfolioCard">
         <div class="portfolio-scroll">
@@ -2522,7 +2555,7 @@
             </div>
             <p class="project-desc">${app.description || ''}</p>
             <div class="store-price">${app.pricePerMonth || ''}</div>
-            <button class="store-purchase-btn" type="button" data-url="${app.checkoutUrl || ''}">PURCHASE</button>
+            <button class="store-purchase-btn" type="button" data-cart-app="${bsEsc(app.id)}" data-url="${app.checkoutUrl || ''}">PURCHASE</button>
           </article>
         `;
       }).join('');
@@ -2571,6 +2604,7 @@
       }
       const purchaseBtn = e.target.closest('.store-purchase-btn');
       if (!purchaseBtn) return;
+      if (purchaseBtn.dataset.cartApp) { bxbCartAdd('store', activeStoreId, purchaseBtn.dataset.cartApp, purchaseBtn); return; }
       const url = purchaseBtn.dataset.url;
       if (url) {
         window.open(url, '_blank', 'noopener,noreferrer');
@@ -2622,6 +2656,170 @@
     });
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && storeOverlay.classList.contains('open')) closeStore();
+    });
+    // ===== CART: one cart per country, stored in this browser only =====
+    const CART_STORAGE_KEY = 'bxb_carts';
+    const cartOverlay = document.getElementById('cartOverlay');
+    const cartGrid = document.getElementById('cartGrid');
+    const cartTitleWrap = document.getElementById('cartTitleWrap');
+    const cartBack = document.getElementById('cartBack');
+    const cartClose = document.getElementById('cartClose');
+    const navCart = document.getElementById('navCart');
+    let activeCartId = null;
+
+    function cartLoad() {
+      try { const r = JSON.parse(localStorage.getItem(CART_STORAGE_KEY)); return (r && typeof r === 'object' && !Array.isArray(r)) ? r : {}; } catch (err) { return {}; }
+    }
+    function cartSave(c) {
+      try { localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(c)); } catch (err) { console.warn(err); }
+    }
+    function cartNum(s) { return parseFloat(String(s || '0').replace(/[^0-9.]/g, '')) || 0; }
+    function cartMoney(n, cur) {
+      try { if (cur) return new Intl.NumberFormat('en-US', { style: 'currency', currency: cur, minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(n); } catch (err) {}
+      return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+    }
+    function cartCountryFor(kind, regionId) {
+      const sal = getRegionSalaries().find((s) => (kind === 'store' ? s.store_region_id : s.bespoke_region_id) === regionId);
+      if (sal) return { id: 'c-' + sal.id, name: String(sal.name || '').toUpperCase(), currency: sal.currency_code || '' };
+      const list = kind === 'store' ? getStores() : getBespokeRegions();
+      const rg = list.find((r) => r.id === regionId);
+      return { id: 'r-' + regionId, name: String((rg && rg.name) || regionId).toUpperCase(), currency: '' };
+    }
+    function cartList() {
+      const carts = cartLoad(); const out = []; const seen = {};
+      getRegionSalaries().forEach((s) => {
+        const id = 'c-' + s.id; seen[id] = 1;
+        out.push({ id: id, name: String(s.name || '').toUpperCase(), currency: s.currency_code || '', items: (carts[id] && carts[id].items) || [] });
+      });
+      Object.keys(carts).forEach((id) => {
+        if (!seen[id]) out.push({ id: id, name: carts[id].name || id, currency: carts[id].currency || '', items: carts[id].items || [] });
+      });
+      return out;
+    }
+    function cartLive(it) {
+      let src = null;
+      if (it.kind === 'store') { const st = getStores().find((s) => s.id === it.regionId); src = st && (st.apps || []).find((a) => a.id === it.itemId); }
+      else { const rg = getBespokeRegions().find((r) => r.id === it.regionId); src = rg && (rg.items || []).find((x) => x.id === it.itemId); }
+      if (!src) return { name: it.name, price: it.price };
+      return { name: src.name || it.name, price: (it.kind === 'store' ? src.pricePerMonth : src.price) || it.price };
+    }
+    function cartFlash(btn, name) {
+      if (!btn) return;
+      if (!btn.dataset.cartLabel) btn.dataset.cartLabel = btn.textContent;
+      const orig = btn.dataset.cartLabel;
+      btn.classList.add('purchased');
+      btn.textContent = 'ADDED TO ' + name + ' CART \u2713';
+      clearTimeout(btn._cartT);
+      btn._cartT = setTimeout(() => { btn.classList.remove('purchased'); btn.textContent = orig; }, 2000);
+    }
+    function bxbCartAdd(kind, regionId, itemId, btn) {
+      let item = null;
+      if (kind === 'store') { const st = getStores().find((s) => s.id === regionId); item = st && (st.apps || []).find((a) => a.id === itemId); }
+      else { const rg = getBespokeRegions().find((r) => r.id === regionId); item = rg && (rg.items || []).find((x) => x.id === itemId); }
+      if (!item) return;
+      const info = cartCountryFor(kind, regionId);
+      const carts = cartLoad();
+      if (!carts[info.id]) carts[info.id] = { name: info.name, currency: info.currency, items: [] };
+      const cart = carts[info.id];
+      cart.name = info.name; cart.currency = info.currency;
+      const key = kind + ':' + regionId + ':' + itemId;
+      const ex = cart.items.find((x) => x.key === key);
+      if (ex) ex.qty = Math.min(99, (ex.qty || 1) + 1);
+      else cart.items.push({ key: key, kind: kind, regionId: regionId, itemId: itemId, name: item.name, price: (kind === 'store' ? item.pricePerMonth : item.price) || '', qty: 1 });
+      cartSave(carts);
+      cartFlash(btn, info.name);
+    }
+    function renderCartView(plain) {
+      const anim = plain ? '' : ' store-card-anim';
+      if (!activeCartId) {
+        cartBack.style.display = 'none';
+        cartTitleWrap.innerHTML = '<span class="why-tag">CART &middot; PICK A CART</span>';
+        cartGrid.innerHTML = cartList().map((c, idx) => {
+          const n = c.items.reduce((s, i) => s + (i.qty || 0), 0);
+          return '<button class="region-card' + anim + '" style="animation-delay: ' + (idx * 60) + 'ms" type="button" data-cart-id="' + bsEsc(c.id) + '"><div class="region-left"><div><div class="project-title">' + bsEsc(c.name) + ' CART</div><div class="region-meta">' + n + (n === 1 ? ' ITEM' : ' ITEMS') + (c.currency ? ' &middot; ' + bsEsc(c.currency) : '') + '</div></div></div><span>&rarr;</span></button>';
+        }).join('');
+        return;
+      }
+      const cart = cartList().find((c) => c.id === activeCartId);
+      if (!cart) { activeCartId = null; renderCartView(); return; }
+      cartBack.style.display = 'inline-block';
+      cartTitleWrap.innerHTML = '<span class="why-tag">' + bsEsc(cart.name) + ' CART' + (cart.currency ? ' &middot; ' + bsEsc(cart.currency) : '') + '</span>';
+      if (!cart.items.length) {
+        cartGrid.innerHTML = '<p class="project-desc">THIS CART IS EMPTY. USE INQUIRE OR PURCHASE ON A SERVICE OR AN APP TO ADD IT HERE.</p>';
+        return;
+      }
+      let once = 0, monthly = 0;
+      const rows = cart.items.map((it, idx) => {
+        const live = cartLive(it);
+        const unit = cartNum(live.price);
+        const isMonthly = /MONTH/i.test(String(live.price || ''));
+        const line = unit * (it.qty || 1);
+        if (isMonthly) monthly += line; else once += line;
+        const k = bsEsc(it.key);
+        const unitLabel = unit ? cartMoney(unit, cart.currency) + (isMonthly ? ' / MONTH' : '') : bsEsc(live.price);
+        return '<article class="project-card' + anim + '" style="animation-delay: ' + (idx * 55) + 'ms">'
+          + '<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;"><h3 class="project-title">' + bsEsc(live.name) + '</h3><span class="tech-badge">' + (it.kind === 'store' ? 'APP' : 'SERVICE') + '</span></div>'
+          + '<div class="store-price">' + unitLabel + '</div>'
+          + '<div class="project-actions">'
+          + '<button class="proj-btn cart-qty" type="button" data-act="dec" data-key="' + k + '"><span>&minus;</span></button>'
+          + '<span class="project-title">' + (it.qty || 1) + '</span>'
+          + '<button class="proj-btn cart-qty" type="button" data-act="inc" data-key="' + k + '"><span>+</span></button>'
+          + '<button class="proj-btn cart-qty" type="button" data-act="rm" data-key="' + k + '"><span>REMOVE</span></button>'
+          + '</div>'
+          + '<div class="store-price">LINE TOTAL: ' + (unit ? cartMoney(line, cart.currency) : '&mdash;') + '</div>'
+          + '</article>';
+      });
+      let tot = '<article class="project-card' + anim + '" style="grid-column: 1 / -1;"><h3 class="project-title">TOTAL</h3>';
+      if (once) tot += '<div class="store-price">ONE-TIME: ' + cartMoney(once, cart.currency) + '</div>';
+      if (monthly) tot += '<div class="store-price">PER MONTH: ' + cartMoney(monthly, cart.currency) + '</div>';
+      if (!once && !monthly) tot += '<div class="store-price">&mdash;</div>';
+      tot += '<p class="project-desc">ALL AMOUNTS IN THIS CART ARE IN ' + (cart.currency ? bsEsc(cart.currency) : 'THIS COUNTRY&#39;S CURRENCY') + '.</p>';
+      tot += '<button class="store-purchase-btn cart-clear" type="button">CLEAR CART</button></article>';
+      cartGrid.innerHTML = rows.join('') + tot;
+    }
+
+    cartGrid.addEventListener('click', (e) => {
+      const pick = e.target.closest('[data-cart-id]');
+      if (pick) { activeCartId = pick.dataset.cartId; renderCartView(); return; }
+      const act = e.target.closest('.cart-qty');
+      if (act && activeCartId) {
+        const carts = cartLoad(); const cart = carts[activeCartId]; if (!cart) return;
+        const it = cart.items.find((x) => x.key === act.dataset.key); if (!it) return;
+        if (act.dataset.act === 'inc') it.qty = Math.min(99, (it.qty || 1) + 1);
+        else if (act.dataset.act === 'dec') it.qty = Math.max(1, (it.qty || 1) - 1);
+        else cart.items = cart.items.filter((x) => x.key !== it.key);
+        cartSave(carts); renderCartView(true); return;
+      }
+      if (e.target.closest('.cart-clear') && activeCartId) {
+        const carts = cartLoad();
+        if (carts[activeCartId]) { carts[activeCartId].items = []; cartSave(carts); }
+        renderCartView(true);
+      }
+    });
+    cartBack.addEventListener('click', () => { activeCartId = null; renderCartView(); });
+
+    function openCart(e) {
+      if (e) e.preventDefault();
+      if (typeof closeConnect === 'function') closeConnect();
+      if (typeof closeCountryIntel === 'function') closeCountryIntel();
+      if (typeof closeOffice === 'function') closeOffice();
+      if (typeof closeBespoke === 'function') closeBespoke();
+      closeWhy(); closePortfolio(); closeStore();
+      activeCartId = null;
+      renderCartView();
+      cartOverlay.classList.add('open');
+      cartOverlay.setAttribute('aria-hidden', 'false');
+    }
+    function closeCart() {
+      cartOverlay.classList.remove('open');
+      cartOverlay.setAttribute('aria-hidden', 'true');
+    }
+    navCart.addEventListener('click', openCart);
+    cartClose.addEventListener('click', closeCart);
+    cartOverlay.addEventListener('click', (e) => { if (e.target === cartOverlay) closeCart(); });
+    window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && cartOverlay.classList.contains('open')) closeCart(); });
+    ['navWhy', 'navPortfolio', 'navStore', 'navBespoke', 'navOffice', 'navConnect'].forEach((id) => {
+      const el = document.getElementById(id); if (el) el.addEventListener('click', closeCart);
     });
     const BESPOKE_STORAGE_KEY = 'bxb_bespoke_regions';
     const DEFAULT_BESPOKE_REGIONS = [
@@ -2757,6 +2955,7 @@
     const bespokeBack = document.getElementById('bespokeBack');
     const bespokeScroll = document.getElementById('bespokeScroll');
 
+    function bsEsc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
     function renderBespokeView() {
       const regions = getBespokeRegions();
       if (!activeBespokeRegionId) {
@@ -2808,7 +3007,9 @@
             </div>
             <div class="store-price">${item.price || ''}</div>
             <p class="project-desc">${item.description || ''}</p>
-            <button class="store-purchase-btn bespoke-inquire-btn" type="button" data-url="${item.actionUrl || ''}">INQUIRE</button>
+            <button class="store-purchase-btn bespoke-inquire-btn" type="button" data-cart-item="${bsEsc(item.id)}" data-url="${item.actionUrl || ''}">INQUIRE</button>
+            <button class="store-purchase-btn bs-expand" type="button" aria-expanded="false"><span>EXPAND</span></button>
+            <div class="bs-more" aria-hidden="true"><div class="bs-more-inner"><p class="project-desc bs-detail">${bsEsc(item.detailDescription) || 'NO DETAILED DESCRIPTION ADDED YET.'}</p></div></div>
           </article>
         `;
       }).join('');
@@ -2854,8 +3055,18 @@
         transitionBespokeStep(regBtn.dataset.regionId);
         return;
       }
+      const bsEx = e.target.closest('.bs-expand');
+      if (bsEx) {
+        const card = bsEx.closest('.project-card'); const open = card.classList.toggle('bs-expanded');
+        bsEx.querySelector('span').textContent = open ? 'COLLAPSE' : 'EXPAND';
+        bsEx.setAttribute('aria-expanded', open ? 'true' : 'false');
+        const more = card.querySelector('.bs-more'); if (more) more.setAttribute('aria-hidden', open ? 'false' : 'true');
+        if (open) setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 150);
+        return;
+      }
       const inqBtn = e.target.closest('.bespoke-inquire-btn');
       if (!inqBtn) return;
+      if (inqBtn.dataset.cartItem) { bxbCartAdd('bespoke', activeBespokeRegionId, inqBtn.dataset.cartItem, inqBtn); return; }
       const url = inqBtn.dataset.url;
       if (url) {
         window.open(url, '_blank', 'noopener,noreferrer');
@@ -2939,6 +3150,22 @@
     }
 
     function closeOffice() {
+  if (window._bxbOfficeAnimating) return;
+  window._bxbOfficeAnimating = true;
+  const cards = [
+    (typeof teamsCard !== 'undefined' ? teamsCard : null),
+    (typeof jobsCard !== 'undefined' ? jobsCard : null),
+    (typeof collabCard !== 'undefined' ? collabCard : null),
+    (typeof adminCard !== 'undefined' ? adminCard : null),
+    (typeof salesLeadCard !== 'undefined' ? salesLeadCard : null)
+  ];
+  const activeCard = cards.find((el) => el && el.classList.contains('active'));
+  if (activeCard) { activeCard.classList.remove('bxb-card-in'); activeCard.classList.add('bxb-card-out'); }
+  if (!activeCard && typeof officeMenuWrap !== 'undefined' && officeMenuWrap) officeMenuWrap.classList.add('bxb-menu-out');
+  setTimeout(() => {
+    try {
+      if (activeCard) activeCard.classList.remove('bxb-card-out');
+      if (typeof officeMenuWrap !== 'undefined' && officeMenuWrap) officeMenuWrap.classList.remove('bxb-menu-out','bxb-menu-in');
       if (typeof hideTeamsWorkspace === 'function') hideTeamsWorkspace();
       if (typeof collabCard !== 'undefined') collabCard.classList.remove('active', 'visible');
       if (typeof jobsCard !== 'undefined') jobsCard.classList.remove('active', 'visible');
@@ -2949,9 +3176,11 @@
       officeOverlay.setAttribute('aria-hidden', 'true');
       officeBtns.forEach((btn) => btn.classList.remove('wave-in'));
       if (typeof teardownTeamsFrame === 'function') teardownTeamsFrame();
-      if (!whyOverlay.classList.contains('open') && !portfolioOverlay.classList.contains('open') && !storeOverlay.classList.contains('open') && !bespokeOverlay.classList.contains('open')) {
-      }
+    } finally {
+      window._bxbOfficeAnimating = false;
     }
+  }, activeCard ? 240 : (typeof officeMenuWrap !== 'undefined' && officeMenuWrap ? 200 : 0));
+}
 
     navOffice.addEventListener('click', openOffice);
     officeClose.addEventListener('click', closeOffice);
@@ -3017,7 +3246,7 @@
             const itemsByReg = {};
             (biRes.data || []).forEach((it) => {
               (itemsByReg[it.region_id] = itemsByReg[it.region_id] || []).push({
-                id: it.id, name: it.name, price: it.price, description: it.description, categoryLabel: it.category_label, actionUrl: it.action_url
+                id: it.id, name: it.name, price: it.price, description: it.description, categoryLabel: it.category_label, actionUrl: it.action_url, detailDescription: it.detail_description || (((prevRegs.find((e) => e.id === it.region_id) || {}).items || []).find((x) => x.id === it.id) || {}).detailDescription || ''
               });
             });
             localStorage.setItem(BESPOKE_STORAGE_KEY, JSON.stringify(brRes.data.map((r) => ({
@@ -3071,6 +3300,21 @@
       async submitDevApp(app) {
         if (!sb) return;
         try { await sb.from('dev_applications').insert({ id: app.id, name: app.name, country: app.country, github_link: app.github, email: app.email }); } catch (e) { console.warn(e); }
+      },
+      async submitSalesApp(app) {
+        if (!sb) return { ok: false, offline: true };
+        try {
+          const { error } = await sb.from('sales_applications').insert({
+            id: app.id, name: app.name, country: app.country, email: app.email,
+            linkedin_url: app.linkedin_url || '',
+            sales_experience: app.sales_experience || ''
+          });
+          if (error) throw error;
+          return { ok: true };
+        } catch (e) {
+          console.warn('Supabase sales application insert failed:', e);
+          return { ok: false };
+        }
       }
     };
     window.BXB_DB = BXB_DB;
@@ -3193,7 +3437,7 @@
     const adminBack = document.getElementById('adminBack');
     const adminLogout = document.getElementById('adminLogout');
     const adminClose = document.getElementById('adminClose');
-    let adminUnlocked = false, activeAdminTab = 'portfolio', adminStoreRegId = null, adminBespokeRegId = null, adminGlobeCountryId = null, adminCalcBand = 'min', adminDevAppsCache = null;
+    let adminUnlocked = false, activeAdminTab = 'portfolio', adminStoreRegId = null, adminBespokeRegId = null, adminGlobeCountryId = null, adminCalcBand = 'min', adminDevAppsCache = null, adminSalesAppsCache = null, adminSalesAppsError = '';
 
     function esc(v) { return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
@@ -3215,6 +3459,24 @@
       } catch (err) { console.warn(err); }
     }
 
+    async function hydrateAdminSalesApps() {
+      adminSalesAppsError = '';
+      if (!sb || !sessionAdminId) {
+        adminSalesAppsError = 'SALES APPLICATIONS REQUIRE A LIVE ADMIN CONNECTION.';
+        adminSalesAppsCache = null;
+        return false;
+      }
+      try {
+        const result = await BXB_DB.rpc('admin_get_sales_applications', { p_admin_id: sessionAdminId });
+        if (result.offline) throw new Error('Offline');
+        adminSalesAppsCache = Array.isArray(result.data) ? result.data : [];
+        return true;
+      } catch (err) {
+        console.warn('Sales applications admin load failed:', err);
+        adminSalesAppsError = 'COULD NOT LOAD SALES APPLICATIONS. CHECK THE DATABASE MIGRATION AND CONNECTION.';
+        return false;
+      }
+    }
     function renderAdminTabContent() {
       if (activeAdminTab === 'portfolio') {
         const items = getPortfolioItems();
@@ -3348,6 +3610,7 @@
                 <input class="glass-input" id="admBespItemUrl" placeholder="ACTION URL (OPTIONAL)" />
               </div>
               <textarea class="admin-textarea" id="admBespItemDesc" placeholder="OFFERING DESCRIPTION"></textarea>
+              <textarea class="admin-textarea" id="admBespItemDetail" placeholder="DETAILED DESCRIPTION (SHOWN WHEN THE CARD IS EXPANDED)"></textarea>
               <div class="admin-row-actions">
                 <button class="sales-save-btn" type="submit">+ ADD / SAVE OFFERING</button>
                 <button class="admin-mini-btn" type="button" id="admBespItemCancel" style="display:none;">CANCEL</button>
@@ -3475,7 +3738,28 @@
               </div>`).join('') : '<p class="calc-sub">NO DEV APPLICATIONS SUBMITTED YET.</p>'}
           </div>`;
       }
-      if (activeAdminTab === 'connect') {
+      if (activeAdminTab === 'sales-apps') {
+        const apps = Array.isArray(adminSalesAppsCache) ? adminSalesAppsCache : [];
+        return `
+          <div class="admin-form-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <p class="calc-title">SALES APPLICATIONS (${apps.length})</p>
+              <button type="button" class="admin-mini-btn" id="admRefreshSales">REFRESH</button>
+            </div>
+            ${adminSalesAppsError ? `<p class="sales-error" role="alert">${esc(adminSalesAppsError)}</p>` : ''}
+            ${apps.length ? apps.map((a) => `
+              <div class="sales-item-row">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <h3 class="project-title">${esc(a.name)} · ${esc(a.country)}</h3>
+                  <button type="button" class="admin-mini-btn danger sales-app-del" data-id="${esc(a.id)}">DELETE</button>
+                </div>
+                <p class="project-desc">EMAIL: ${esc(a.email)}</p>
+                ${a.linkedin_url ? `<p class="project-desc">LINKEDIN: ${esc(a.linkedin_url)}</p>` : ''}
+                ${a.sales_experience ? `<p class="project-desc" style="white-space:pre-wrap;">EXPERIENCE: ${esc(a.sales_experience)}</p>` : ''}
+                <p class="calc-sub">SUBMITTED ${formatIntelTimestamp(a.created_at || Date.now())}</p>
+              </div>`).join('') : (adminSalesAppsError ? '' : '<p class="calc-sub">NO SALES APPLICATIONS FOUND.</p>')}
+          </div>`;
+      }      if (activeAdminTab === 'connect') {
         const links = getConnectLinks();
         return `
           <form class="admin-form-card" id="admConnectForm" novalidate>
@@ -3574,10 +3858,20 @@
           const name = document.getElementById('admBespItemName').value.trim().toUpperCase(), price = document.getElementById('admBespItemPrice').value.trim().toUpperCase();
           const categoryLabel = document.getElementById('admBespItemCat').value.trim().toUpperCase(), actionUrl = document.getElementById('admBespItemUrl').value.trim();
           const description = document.getElementById('admBespItemDesc').value.trim().toUpperCase();
+          const detailDescription = document.getElementById('admBespItemDetail').value.trim().toUpperCase();
           if (!name) return;
-          if (sb && sessionAdminId) await BXB_DB.rpc('admin_upsert_bespoke_item', { p_admin_id: sessionAdminId, p_id: id, p_region_id: adminBespokeRegId, p_name: name, p_price: price, p_description: description, p_category_label: categoryLabel, p_action_url: actionUrl, p_sort_order: 0 });
-          if (editId) updateBespokeItem(adminBespokeRegId, editId, { name, price, categoryLabel, actionUrl, description });
-          else addBespokeItem(adminBespokeRegId, { id, name, price, categoryLabel, actionUrl, description });
+          if (sb && sessionAdminId) {
+            const bsV2Result = await BXB_DB.rpc('admin_upsert_bespoke_item_v2', { p_admin_id: sessionAdminId, p_id: id, p_region_id: adminBespokeRegId, p_name: name, p_price: price, p_description: description, p_category_label: categoryLabel, p_action_url: actionUrl, p_sort_order: 0, p_detail_description: detailDescription });
+            if (bsV2Result.error) {
+              const bsV2Err = bsV2Result.error;
+              const bsV2Message = String(bsV2Err.message || '');
+              const bsV2Missing = bsV2Err.code === 'PGRST202' || bsV2Err.code === '42883' || /could not find the function|function .* does not exist|schema cache/i.test(bsV2Message);
+              if (!bsV2Missing) throw bsV2Err;
+              await BXB_DB.rpc('admin_upsert_bespoke_item', { p_admin_id: sessionAdminId, p_id: id, p_region_id: adminBespokeRegId, p_name: name, p_price: price, p_description: description, p_category_label: categoryLabel, p_action_url: actionUrl, p_sort_order: 0 });
+            }
+          }
+          if (editId) updateBespokeItem(adminBespokeRegId, editId, { name, price, categoryLabel, actionUrl, description, detailDescription });
+          else addBespokeItem(adminBespokeRegId, { id, name, price, categoryLabel, actionUrl, description, detailDescription });
           renderAdminView();
         };
       }
@@ -3662,6 +3956,8 @@
       }
       const refDev = document.getElementById('admRefreshDev');
       if (refDev) refDev.onclick = async () => { await hydrateAdminData(); renderAdminView(); };
+      const refSales = document.getElementById('admRefreshSales');
+      if (refSales) refSales.onclick = async () => { await hydrateAdminSalesApps(); renderAdminView(); };
       const admConnForm = document.getElementById('admConnectForm');
       if (admConnForm) {
         admConnForm.onsubmit = async (e) => {
@@ -3722,14 +4018,14 @@
       }
       adminLogout.style.display = 'inline-block';
       adminHeaderWrap.innerHTML = '<span class="why-tag">ADMIN DASHBOARD</span>';
-      const tabs = [{ id: 'portfolio', label: 'PORTFOLIO' }, { id: 'store', label: 'STORE' }, { id: 'bespoke', label: 'BESPOKE & IDS' }, { id: 'globe', label: 'GLOBE & JOURNAL' }, { id: 'calculator', label: 'CALCULATOR & FX' }, { id: 'dev-apps', label: 'DEV APPS' }, { id: 'connect', label: 'CONNECT' }, { id: 'settings', label: 'SETTINGS' }];
+      const tabs = [{ id: 'portfolio', label: 'PORTFOLIO' }, { id: 'store', label: 'STORE' }, { id: 'bespoke', label: 'BESPOKE & IDS' }, { id: 'globe', label: 'GLOBE & JOURNAL' }, { id: 'calculator', label: 'CALCULATOR & FX' }, { id: 'dev-apps', label: 'DEV APPS' }, { id: 'sales-apps', label: 'SALES APPS' }, { id: 'connect', label: 'CONNECT' }, { id: 'settings', label: 'SETTINGS' }];
       adminBody.innerHTML = `<div class="admin-status-bar"><span>STATUS: UNLOCKED (${sb ? 'SUPABASE LIVE' : 'LOCAL MODE'})</span></div><div class="admin-tabs">${tabs.map((t) => `<button class="admin-tab ${activeAdminTab === t.id ? 'active' : ''}" type="button" data-tab="${t.id}">${t.label}</button>`).join('')}</div><div id="adminTabPanel">${renderAdminTabContent()}</div>`;
       bindAdminForms();
     }
 
     adminBody.addEventListener('click', async (e) => {
       const tabBtn = e.target.closest('.admin-tab[data-tab]');
-      if (tabBtn) { activeAdminTab = tabBtn.dataset.tab; if (activeAdminTab === 'dev-apps' || activeAdminTab === 'bespoke') await hydrateAdminData(); renderAdminView(); return; }
+      if (tabBtn) { activeAdminTab = tabBtn.dataset.tab; if (activeAdminTab === 'dev-apps' || activeAdminTab === 'bespoke') await hydrateAdminData(); if (activeAdminTab === 'sales-apps') await hydrateAdminSalesApps(); renderAdminView(); return; }
       const pUp = e.target.closest('.port-up'), pDown = e.target.closest('.port-down');
       if (pUp || pDown) { const idx = parseInt((pUp || pDown).dataset.idx, 10), items = getPortfolioItems(), swap = pUp ? idx - 1 : idx + 1; if (swap >= 0 && swap < items.length) { [items[idx], items[swap]] = [items[swap], items[idx]]; savePortfolioItems(items); if (sb && sessionAdminId) await BXB_DB.rpc('admin_reorder_portfolio_projects', { p_admin_id: sessionAdminId, p_ids: items.map((x) => x.id) }); renderAdminView(); } return; }
       const pEdit = e.target.closest('.port-edit');
@@ -3745,7 +4041,7 @@
       const bRegEdit = e.target.closest('.besp-reg-edit'); if (bRegEdit) { const r = getBespokeRegions().find((x) => x.id === bRegEdit.dataset.id); if (r) { document.getElementById('admBespRegEditId').value = r.id; document.getElementById('admBespRegName').value = r.name || ''; document.getElementById('admBespRegFlagText').value = r.flagText || ''; document.getElementById('admBespRegFlagUrl').value = r.flagUrl || ''; document.getElementById('admBespRegCat').value = r.categoryLabel || 'SERVICES'; document.getElementById('admBespRegCancel').style.display = 'inline-block'; } return; }
       const bRegDel = e.target.closest('.besp-reg-del'); if (bRegDel) { if (sb && sessionAdminId) await BXB_DB.rpc('admin_delete_bespoke_region', { p_admin_id: sessionAdminId, p_id: bRegDel.dataset.id }); deleteBespokeRegion(bRegDel.dataset.id); renderAdminView(); return; }
       const genBtn = e.target.closest('.admin-gen-sid'); if (genBtn) { await generateSalesLeadSecretId(genBtn.dataset.regionId); renderAdminView(); return; }
-      const bItemEdit = e.target.closest('.besp-item-edit'); if (bItemEdit && adminBespokeRegId) { const r = getBespokeRegions().find((x) => x.id === adminBespokeRegId), it = r && (r.items || []).find((x) => x.id === bItemEdit.dataset.id); if (it) { document.getElementById('admBespItemEditId').value = it.id; document.getElementById('admBespItemName').value = it.name || ''; document.getElementById('admBespItemPrice').value = it.price || ''; document.getElementById('admBespItemCat').value = it.categoryLabel || ''; document.getElementById('admBespItemUrl').value = it.actionUrl || ''; document.getElementById('admBespItemDesc').value = it.description || ''; document.getElementById('admBespItemCancel').style.display = 'inline-block'; } return; }
+      const bItemEdit = e.target.closest('.besp-item-edit'); if (bItemEdit && adminBespokeRegId) { const r = getBespokeRegions().find((x) => x.id === adminBespokeRegId), it = r && (r.items || []).find((x) => x.id === bItemEdit.dataset.id); if (it) { document.getElementById('admBespItemEditId').value = it.id; document.getElementById('admBespItemName').value = it.name || ''; document.getElementById('admBespItemPrice').value = it.price || ''; document.getElementById('admBespItemCat').value = it.categoryLabel || ''; document.getElementById('admBespItemUrl').value = it.actionUrl || ''; document.getElementById('admBespItemDesc').value = it.description || ''; document.getElementById('admBespItemDetail').value = it.detailDescription || ''; document.getElementById('admBespItemCancel').style.display = 'inline-block'; } return; }
       const bItemDel = e.target.closest('.besp-item-del'); if (bItemDel && adminBespokeRegId) { if (sb && sessionAdminId) await BXB_DB.rpc('admin_delete_bespoke_item', { p_admin_id: sessionAdminId, p_id: bItemDel.dataset.id }); deleteBespokeItem(adminBespokeRegId, bItemDel.dataset.id); renderAdminView(); return; }
       const gSel = e.target.closest('.globe-country-select'); if (gSel) { adminGlobeCountryId = gSel.dataset.id; renderAdminView(); return; }
       const gDel = e.target.closest('.globe-country-del'); if (gDel) { if (sb && sessionAdminId) await BXB_DB.rpc('admin_delete_globe_country', { p_admin_id: sessionAdminId, p_id: gDel.dataset.id }); saveGlobeCountries(getGlobeCountries().filter((c) => c.id !== gDel.dataset.id)); if (adminGlobeCountryId === gDel.dataset.id) adminGlobeCountryId = null; renderAdminView(); return; }
@@ -3753,11 +4049,26 @@
       const salEdit = e.target.closest('.sal-edit'); if (salEdit) { const s = getRegionSalaries().find((x) => x.id === salEdit.dataset.id); if (s) { document.getElementById('admSalEditId').value = s.id; document.getElementById('admSalName').value = s.name; document.getElementById('admSalCurr').value = s.currency_code; document.getElementById('admSalMin').value = s.salary_min_usd; document.getElementById('admSalMax').value = s.salary_max_usd; document.getElementById('admSalBesp').value = s.bespoke_region_id || ''; document.getElementById('admSalStore').value = s.store_region_id || ''; document.getElementById('admSalIsUsd').checked = !!s.is_usd; } return; }
       const salDel = e.target.closest('.sal-del'); if (salDel) { if (sb && sessionAdminId) await BXB_DB.rpc('admin_delete_region_salary', { p_admin_id: sessionAdminId, p_id: salDel.dataset.id }); localStorage.setItem(REGION_SALARIES_KEY, JSON.stringify(getRegionSalaries().filter((x) => x.id !== salDel.dataset.id))); renderAdminView(); return; }
       const fxDel = e.target.closest('.fx-del'); if (fxDel) { if (sb && sessionAdminId) await BXB_DB.rpc('admin_delete_fx_rate', { p_admin_id: sessionAdminId, p_currency_code: fxDel.dataset.code }); localStorage.setItem(FX_RATES_KEY, JSON.stringify(getFxRates().filter((x) => x.currency_code !== fxDel.dataset.code))); renderAdminView(); return; }
-      const dDel = e.target.closest('.dev-del'); if (dDel) { if (sb && sessionAdminId) await BXB_DB.rpc('admin_delete_dev_application', { p_admin_id: sessionAdminId, p_id: dDel.dataset.id }); if (Array.isArray(adminDevAppsCache)) adminDevAppsCache = adminDevAppsCache.filter((x) => x.id !== dDel.dataset.id); localStorage.setItem(DEV_APPS_KEY, JSON.stringify(getDevApps().filter((x) => x.id !== dDel.dataset.id))); renderAdminView(); }
+      const dDel = e.target.closest('.dev-del'); if (dDel) { if (sb && sessionAdminId) await BXB_DB.rpc('admin_delete_dev_application', { p_admin_id: sessionAdminId, p_id: dDel.dataset.id }); if (Array.isArray(adminDevAppsCache)) adminDevAppsCache = adminDevAppsCache.filter((x) => x.id !== dDel.dataset.id); localStorage.setItem(DEV_APPS_KEY, JSON.stringify(getDevApps().filter((x) => x.id !== dDel.dataset.id))); renderAdminView(); return; }
+      const salesDel = e.target.closest('.sales-app-del');
+      if (salesDel) {
+        try {
+          if (!sb || !sessionAdminId) throw new Error('Admin connection unavailable');
+          const result = await BXB_DB.rpc('admin_delete_sales_application', { p_admin_id: sessionAdminId, p_id: salesDel.dataset.id });
+          if (result.offline) throw new Error('Offline');
+          if (Array.isArray(adminSalesAppsCache)) adminSalesAppsCache = adminSalesAppsCache.filter((x) => x.id !== salesDel.dataset.id);
+          adminSalesAppsError = '';
+        } catch (err) {
+          console.warn('Sales application deletion failed:', err);
+          adminSalesAppsError = 'DELETE FAILED. THE APPLICATION WAS NOT REMOVED.';
+        }
+        renderAdminView();
+        return;
+      }
     });
 
     function showAdminCard() { adminUnlocked = false; sessionAdminId = ''; renderAdminView(); officeMenuWrap.style.display = 'none'; adminCard.classList.add('active'); requestAnimationFrame(() => adminCard.classList.add('visible')); }
-    function lockAdminSession() { adminUnlocked = false; sessionAdminId = ''; adminDevAppsCache = null; renderAdminView(); }
+    function lockAdminSession() { adminUnlocked = false; sessionAdminId = ''; adminDevAppsCache = null; adminSalesAppsCache = null; adminSalesAppsError = ''; renderAdminView(); }
     function backFromAdmin() { adminCard.classList.remove('visible'); setTimeout(() => { adminCard.classList.remove('active'); adminUnlocked = false; sessionAdminId = ''; officeMenuWrap.style.display = 'flex'; officeBtns.forEach((b) => b.classList.remove('wave-in')); void officeOverlay.offsetWidth; officeBtns.forEach((b) => b.classList.add('wave-in')); }, 220); }
 
     document.querySelector('.office-btn[data-role="admin"]').addEventListener('click', showAdminCard);
@@ -3812,15 +4123,40 @@
       return catalog;
     }
 
-    function renderJobsView(){
+    function animateJobsTransition(targetView, setupFn) {
+  if (window._bxbJobsAnimating) return;
+  window._bxbJobsAnimating = true;
+  const body = document.getElementById('jobsBody');
+  const hdr = document.getElementById('jobsHeaderWrap');
+  if (body) body.classList.add('bxb-float-out');
+  if (hdr) hdr.classList.add('bxb-float-out');
+  setTimeout(() => {
+    try {
+      if (body) body.classList.remove('bxb-float-out');
+      if (hdr) hdr.classList.remove('bxb-float-out');
+      if (typeof setupFn === 'function') setupFn(targetView);
+      if (body) body.classList.add('bxb-float-in');
+      if (hdr) hdr.classList.add('bxb-float-in');
+      setTimeout(() => {
+        try {
+          if (body) body.classList.remove('bxb-float-in');
+          if (hdr) hdr.classList.remove('bxb-float-in');
+        } finally {}
+      }, 190);
+    } finally {
+      window._bxbJobsAnimating = false;
+    }
+  }, 190);
+}
+function renderJobsView(){
       jobsHeaderWrap.innerHTML = '<span class="why-tag">BXB JOBS</span>';
       if(jobsView==='menu'){
         jobsBody.innerHTML=`<div class="office-stack" style="margin-top:8px;">
           <button class="office-btn" id="devBtn" type="button" style="opacity:1;transform:none;border-radius:16px;"><span>Dev positions</span><span>→</span></button>
           <button class="office-btn" id="salesPosBtn" type="button" style="opacity:1;transform:none;border-radius:16px;"><span>Sales positions</span><span>→</span></button>
         </div>`;
-        document.getElementById('devBtn').onclick=()=>{ jobsView='dev'; renderJobsView(); };
-        document.getElementById('salesPosBtn').onclick=()=>{ jobsView='sales'; jobsCalcMode='rep'; renderJobsView(); };
+        document.getElementById('devBtn').onclick = function() { animateJobsTransition('dev', function() { jobsView='dev'; renderJobsView(); }); };
+        document.getElementById('salesPosBtn').onclick = function() { animateJobsTransition('sales-menu', function() { jobsView='sales-menu'; renderJobsView(); }); };
         return;
       }
       if(jobsView==='dev'){
@@ -3857,7 +4193,105 @@
         };
         return;
       }
-      if(jobsView==='sales'){
+      if(jobsView==='sales-menu'){
+        jobsHeaderWrap.innerHTML='<span class="why-tag">SALES POSITIONS</span>';
+        jobsBody.innerHTML=`<div class="office-stack" style="margin-top:8px;">
+          <button class="office-btn" id="salesApplyBtn" type="button" style="opacity:1;transform:none;border-radius:16px;"><span>Apply Now</span><span>→</span></button>
+          <button class="office-btn" id="salesCalcBtn" type="button" style="opacity:1;transform:none;border-radius:16px;"><span>Calculator</span><span>→</span></button>
+        </div>`;
+        document.getElementById('salesApplyBtn').onclick = function() {
+          animateJobsTransition('sales-apply', function() { jobsView='sales-apply'; renderJobsView(); });
+        };
+        document.getElementById('salesCalcBtn').onclick = function() {
+          animateJobsTransition('sales-calculator', function() {
+            jobsView='sales-calculator';
+            jobsCalcMode='rep';
+            renderJobsView();
+          });
+        };
+        return;
+      }
+
+      if(jobsView==='sales-apply'){
+        jobsHeaderWrap.innerHTML='<span class="why-tag">SALES APPLICATION</span>';
+        jobsBody.innerHTML=`<form class="sales-login-box" id="salesAppForm" novalidate style="max-width:520px;">
+          <p class="project-desc">APPLY TO JOIN THE BXB SALES TEAM.</p>
+          <input class="glass-input" id="salesAppName" type="text" maxlength="120" placeholder="FULL NAME" autocomplete="name" required />
+          <input class="glass-input" id="salesAppCountry" type="text" maxlength="100" placeholder="COUNTRY" autocomplete="country-name" required />
+          <input class="glass-input" id="salesAppEmail" type="email" maxlength="254" placeholder="EMAIL ADDRESS" autocomplete="email" required />
+          <input class="glass-input" id="salesAppLinkedin" type="url" maxlength="500" placeholder="LINKEDIN PROFILE URL (OPTIONAL)" style="text-transform:none;" />
+          <textarea class="admin-textarea" id="salesAppExperience" maxlength="5000" placeholder="SALES EXPERIENCE (OPTIONAL)" style="min-height:110px;"></textarea>
+          <div class="sales-error" id="salesAppErr" role="alert"></div>
+          <button class="store-purchase-btn" id="salesAppSubmit" type="submit">SUBMIT APPLICATION</button>
+        </form>`;
+
+        const salesForm = document.getElementById('salesAppForm');
+        salesForm.onsubmit = async function(e) {
+          e.preventDefault();
+          const nameEl = document.getElementById('salesAppName');
+          const countryEl = document.getElementById('salesAppCountry');
+          const emailEl = document.getElementById('salesAppEmail');
+          const linkedinEl = document.getElementById('salesAppLinkedin');
+          const experienceEl = document.getElementById('salesAppExperience');
+          const errorEl = document.getElementById('salesAppErr');
+          const submitEl = document.getElementById('salesAppSubmit');
+
+          errorEl.textContent = '';
+          const name = nameEl.value.trim();
+          const country = countryEl.value.trim();
+          const email = emailEl.value.trim();
+          const linkedin = linkedinEl.value.trim();
+          const experience = experienceEl.value.trim();
+
+          if (!name || !country || !email) {
+            errorEl.textContent = 'PLEASE COMPLETE YOUR NAME, COUNTRY AND EMAIL.';
+            return;
+          }
+          if (!emailEl.checkValidity()) {
+            errorEl.textContent = 'PLEASE ENTER A VALID EMAIL ADDRESS.';
+            emailEl.focus();
+            return;
+          }
+          if (linkedin) {
+            try {
+              const u = new URL(linkedin);
+              if (u.protocol !== 'https:' || !/(^|\.)linkedin\.com$/i.test(u.hostname)) throw new Error('Invalid LinkedIn URL');
+            } catch (_) {
+              errorEl.textContent = 'PLEASE ENTER A VALID HTTPS LINKEDIN PROFILE URL.';
+              linkedinEl.focus();
+              return;
+            }
+          }
+
+          const app = {
+            id: 'sa-' + Date.now() + '-' + Math.random().toString(36).slice(2, 9),
+            name, country, email, linkedin_url: linkedin,
+            sales_experience: experience
+          };
+
+          submitEl.disabled = true;
+          submitEl.textContent = 'SUBMITTING...';
+          try {
+            if (!window.BXB_DB || typeof window.BXB_DB.submitSalesApp !== 'function') {
+              throw new Error('Application service unavailable');
+            }
+            const result = await window.BXB_DB.submitSalesApp(app);
+            if (!result || result.ok !== true) throw new Error('Application was not accepted');
+
+            jobsBody.innerHTML=`<div class="calc-output-box" style="margin-top:12px;">
+              <p class="calc-big">APPLICATION RECEIVED ✓</p>
+              <p class="calc-sub">THANK YOU. YOUR APPLICATION HAS BEEN SUCCESSFULLY SUBMITTED.</p>
+            </div>`;
+          } catch (err) {
+            console.warn('Sales application submission failed:', err);
+            errorEl.textContent = 'WE COULD NOT SUBMIT YOUR APPLICATION. PLEASE TRY AGAIN.';
+            submitEl.disabled = false;
+            submitEl.textContent = 'SUBMIT APPLICATION';
+          }
+        };
+        return;
+      }
+      if(jobsView==='sales-calculator'){
         jobsHeaderWrap.innerHTML='<span class="why-tag">SALES POSITIONS</span>';
         const cfg=getCalcSettings();
         const salaries=getRegionSalaries();
@@ -4183,7 +4617,7 @@
               });
             }
           });
-        }c;
+        }
         window._dealStates={}; window._dealQtys={};
         computeCalc();
       }
@@ -4209,8 +4643,14 @@
     }
 
     jobsBack.addEventListener('click',()=>{
-      if(jobsView!=='menu'){ jobsView='menu'; renderJobsView(); }
-      else backFromJobs();
+      let target = null;
+      if (jobsView === 'sales-apply' || jobsView === 'sales-calculator') target = 'sales-menu';
+      else if (jobsView === 'sales-menu' || jobsView === 'dev') target = 'menu';
+      if (target) {
+        animateJobsTransition(target, function() { jobsView=target; renderJobsView(); });
+      } else {
+        backFromJobs();
+      }
     });
     jobsClose.addEventListener('click', closeOffice);
     const GLOBE_COUNTRIES_KEY = 'globe_countries';
@@ -4428,7 +4868,7 @@
     }
 
     function anyModalOpen() {
-      return ['whyOverlay', 'portfolioOverlay', 'storeOverlay', 'bespokeOverlay', 'officeOverlay', 'countryIntelOverlay']
+      return ['whyOverlay', 'portfolioOverlay', 'storeOverlay', 'bespokeOverlay', 'officeOverlay', 'countryIntelOverlay', 'cartOverlay']
         .some((id) => document.getElementById(id)?.classList.contains('open'));
     }
 
@@ -4541,6 +4981,8 @@
     const globeModalObserver = new MutationObserver(() => ensureGlobeRunning());
     ['whyOverlay', 'portfolioOverlay', 'storeOverlay', 'bespokeOverlay', 'officeOverlay', 'countryIntelOverlay']
       .forEach((id) => { const el = document.getElementById(id); if (el) globeModalObserver.observe(el, { attributes: true, attributeFilter: ['class'] }); });
+    const cartElForGlobe = document.getElementById('cartOverlay');
+    if (cartElForGlobe) globeModalObserver.observe(cartElForGlobe, { attributes: true, attributeFilter: ['class'] });
     document.addEventListener('visibilitychange', ensureGlobeRunning);
 
     drawGlobe();
@@ -4772,12 +5214,16 @@
     }
 
     function teardownTeamsFrame() {
-      teamsFrame.onload = null;
-      teamsFrame.onerror = null;
-      teamsFrame.src = 'about:blank';
-      teamsCard.classList.remove('is-fullscreen');
-      updateTeamsHeaderLabels();
-    }
+  if (window._bxbFrameTimer) { clearTimeout(window._bxbFrameTimer); window._bxbFrameTimer = null; }
+  if (typeof teamsFrame !== 'undefined' && teamsFrame) {
+    teamsFrame.onload = null;
+    teamsFrame.onerror = null;
+    teamsFrame.src = 'about:blank';
+    teamsFrame.classList.remove('frame-ready');
+  }
+  if (typeof teamsCard !== 'undefined' && teamsCard) teamsCard.classList.remove('is-fullscreen');
+  updateTeamsHeaderLabels();
+}
 
     function showTeamsFallback(reason, currentUrl) {
       teamsState.classList.remove('hidden');
@@ -4824,11 +5270,22 @@ npx vite build --base=./ --outDir ../BXB1.0/bxb-teams
         }
       }
 
-      teamsFrame.onload = () => {
-        if (teamsFrame.src === 'about:blank') return;
-        teamsState.classList.add('hidden');
-      };
-      teamsFrame.onerror = () => showTeamsFallback('COULD NOT LOAD BXB TEAMS', url);
+      teamsFrame.classList.remove('frame-ready');
+teamsFrame.onload = () => {
+  if (teamsFrame.src === 'about:blank') return;
+  requestAnimationFrame(() => {
+    teamsFrame.classList.add('frame-ready');
+    teamsState.classList.add('hidden');
+  });
+};
+teamsFrame.onerror = () => {
+  teamsFrame.classList.add('frame-ready');
+  showTeamsFallback('COULD NOT LOAD BXB TEAMS', url);
+};
+if (window._bxbFrameTimer) clearTimeout(window._bxbFrameTimer);
+window._bxbFrameTimer = setTimeout(() => {
+  if (teamsFrame.src && teamsFrame.src !== 'about:blank') teamsFrame.classList.add('frame-ready');
+}, 3000);
       teamsFrame.src = url;
     }
 
